@@ -234,3 +234,23 @@ h1 {
   margin: 4px 0 0;
   color: #64748B;
 }
+
+@media (min-width: 640px) {
+  .stats-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .page-wrap {
+    padding: 60px 16px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .job-card {
+    padding: 24px;
+  }
+}
