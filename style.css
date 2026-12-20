@@ -1,0 +1,67 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Geist', sans-serif;
+  background-color: #F8FAFC;
+}
+
+.page-wrap {
+  max-width: 1110px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #002C5C;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.stat-box {
+  background-color: #FFFFFF;
+  border: 1px solid #F1F2F4;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.stat-box p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #323B49;
+}
+
+.stat-box h2 {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+#all-sum {
+  color: #002C5C;
+}
+
+#shortlist-sum {
+  color: #10B981;
+}
+
+#declined-sum {
+  color: #EF4444;
+}
+
+.divider-line {
+  border: 0;
+  border-top: 1px solid #E6E7E9;
+  margin: 30px 0;
+}
