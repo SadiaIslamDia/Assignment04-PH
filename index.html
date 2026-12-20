@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Tracker</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-wrap">
+      <h1>Job Application Tracker</h1>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <p>Total</p>
+          <h2 id="all-sum">0</h2>
+        </div>
+        <div class="stat-box">
+          <p>Interview</p>
+          <h2 id="shortlist-sum">0</h2>
+        </div>
+        <div class="stat-box">
+          <p>Rejected</p>
+          <h2 id="declined-sum">0</h2>
+        </div>
+      </div>
+
+      <hr class="divider-line" />
+
+      <div class="section-top">
+        <h2>Available Jobs</h2>
+        <p id="list-counter">0 jobs</p>
+      </div>
+
+      <div class="filter-row">
+        <button id="all-tab" class="filter-btn active-filter">All</button>
+        <button id="interview-tab" class="filter-btn">Interview</button>
+        <button id="rejected-tab" class="filter-btn">Rejected</button>
+      </div>
+
+      <div id="card-holder" class="cards-stack"></div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
