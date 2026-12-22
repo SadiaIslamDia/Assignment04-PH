@@ -138,3 +138,41 @@ function renderApplications() {
     cardHolder.appendChild(cardEl);
   }
 }
+
+function refreshCounters() {
+  let interviewTotal = 0;
+  let rejectedTotal = 0;
+
+  for (const item of applicationList) {
+    if (item.status === 'Interview') {
+      interviewTotal++;
+    } else if (item.status === 'Rejected') {
+      rejectedTotal++;
+    }
+  }
+
+  allSum.innerText = applicationList.length;
+  shortlistSum.innerText = interviewTotal;
+  declinedSum.innerText = rejectedTotal;
+}
+
+const filterNames = ['all', 'interview', 'rejected'];
+
+function switchFilter(nextTab) {
+  activeFilter = nextTab;
+
+  for (const name of filterNames) {
+    const tabBtn = document.getElementById(name + '-tab');
+    if (name === nextTab) {
+      tabBtn.classList.add('active-filter');
+    } else {
+      tabBtn.classList.remove('active-filter');
+    }
+  }
+
+  renderApplications();
+}
+
+document.getElementById('all-tab').addEventListener('click', () => switchFilter('all'));
+document.getElementById('interview-tab').addEventListener('click', () => switchFilter('interview'));
+document.getElementById('rejected-tab').addEventListener('click', () => switchFilter('rejected'));
