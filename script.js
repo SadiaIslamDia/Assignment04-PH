@@ -176,3 +176,68 @@ function switchFilter(nextTab) {
 document.getElementById('all-tab').addEventListener('click', () => switchFilter('all'));
 document.getElementById('interview-tab').addEventListener('click', () => switchFilter('interview'));
 document.getElementById('rejected-tab').addEventListener('click', () => switchFilter('rejected'));
+
+
+
+cardHolder.addEventListener('click', function (event) {
+  const shortlistBtn = event.target.closest('.shortlist-btn');
+  const declineBtn = event.target.closest('.decline-btn');
+  const removeBtn = event.target.closest('.remove-btn');
+
+  const clickedBtn = shortlistBtn || declineBtn || removeBtn;
+  if (!clickedBtn) {
+    return;
+  }
+
+  const targetId = Number(clickedBtn.dataset.id);
+  const foundJob = applicationList.find(item => item.id === targetId);
+  if (!foundJob) {
+    return;
+  }
+
+  if (shortlistBtn) {
+    foundJob.status = 'Interview';
+  } else if (declineBtn) {
+    foundJob.status = 'Rejected';
+  } else if (removeBtn) {
+    applicationList = applicationList.filter(item => item.id !== targetId);
+  }
+
+  renderApplications();
+  refreshCounters();
+});
+
+renderApplications();
+refreshCounters();
+
+
+cardHolder.addEventListener('click', function (event) {
+  const shortlistBtn = event.target.closest('.shortlist-btn');
+  const declineBtn = event.target.closest('.decline-btn');
+  const removeBtn = event.target.closest('.remove-btn');
+
+  const clickedBtn = shortlistBtn || declineBtn || removeBtn;
+  if (!clickedBtn) {
+    return;
+  }
+
+  const targetId = Number(clickedBtn.dataset.id);
+  const foundJob = applicationList.find(item => item.id === targetId);
+  if (!foundJob) {
+    return;
+  }
+
+  if (shortlistBtn) {
+    foundJob.status = 'Interview';
+  } else if (declineBtn) {
+    foundJob.status = 'Rejected';
+  } else if (removeBtn) {
+    applicationList = applicationList.filter(item => item.id !== targetId);
+  }
+
+  renderApplications();
+  refreshCounters();
+});
+
+renderApplications();
+refreshCounters();
